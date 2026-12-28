@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice generator: make a PDF invoice in your browser</title>
+<meta name="description" content="Fill in the form, watch the invoice update, save it as a PDF. No account, and nothing leaves your device.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div><h1>Invoice generator</h1><p>Your details stay on this device.</p></div>
+  <div class="actions">
+    <button type="button" id="example">Fill with an example</button>
+    <button type="button" id="next">Next invoice</button>
+    <button type="button" id="save" class="primary">Save as PDF</button>
+  </div>
+</header>
+
+<div class="desk">
+  <form id="form" novalidate autocomplete="off">
+    <div id="issues" class="issues" role="alert" hidden></div>
+    <fieldset><legend>Invoice</legend>
+      <div class="row three">
+        <label>Number <input name="number"></label>
+        <label>Date <input name="date" type="date"></label>
+        <label>Due
+          <select name="terms"><option value="0">On receipt</option><option value="7">In 7 days</option><option value="14">In 14 days</option><option value="30">In 30 days</option></select>
+        </label>
+      </div>
+      <div class="row three">
+        <label>Currency <select name="currency"></select></label>
+        <label>Color <input name="color" type="color"></label>
+        <label>Logo <input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      </div>
+      <button type="button" id="dropLogo" class="link" hidden>Remove logo</button>
+      <p class="hint" id="logoNote" role="status"></p>
+    </fieldset>
+    <fieldset><legend>From</legend>
+      <label>Name or business <input name="fromName"></label>
+      <label>Address, email, tax number <textarea name="fromDetails" rows="3"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Bill to</legend>
+      <label>Client name <input name="toName"></label>
+      <label>Address, email <textarea name="toDetails" rows="3"></textarea></label>
+    </fieldset>
+    <fieldset id="itemsBox"><legend>Items</legend>
+      <div id="items"></div>
+      <button type="button" id="add">Add item</button>
+    </fieldset>
+    <fieldset><legend>Adjustments</legend>
+      <div class="row three">
+        <label>Discount, % <input name="discount" type="number" min="0" max="100" step="any" inputmode="decimal"></label>
+        <label>Tax, % <input name="tax" type="number" min="0" max="100" step="any" inputmode="decimal"></label>
+        <label>Tax name <input name="taxName"></label>
+      </div>
+      <label>Payment details and notes <textarea name="notes" rows="3"></textarea></label>
+    </fieldset>
+  </form>
+
+  <div class="stack">
+    <article class="sheet" id="sheet" aria-label="Invoice preview"></article>
+  </div>
+</div>
+<script src="logic.js"></script><script src="app.js"></script>
+</body>
+</html>
